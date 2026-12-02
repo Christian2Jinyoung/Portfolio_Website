@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Chung — Software Engineer</title>
+<meta name="description" content="Christian Chung — Software Engineer, ECE graduate from UT Austin, pursuing roles in software engineering and project management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E1117;
+    --bg-alt: #151A22;
+    --bg-card: #1A202A;
+    --line: rgba(255,255,255,0.08);
+    --line-soft: rgba(255,255,255,0.05);
+    --text: #E6E8EC;
+    --text-muted: #9AA3B2;
+    --text-faint: #6B7484;
+    --accent: #4FB3A9;
+    --accent-2: #7C93C3;
+    --aurora: linear-gradient(120deg, var(--accent), var(--accent-2));
+    --radius: 14px;
+    --maxw: 1100px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .mono{
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+  a{ color: inherit; }
+  img{ max-width:100%; }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(14,17,23,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .nav-name{
+    font-family:'Space Grotesk'; font-weight:600; font-size:16px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--aurora);
+  }
+  nav.links{ display:flex; gap: 28px; }
+  nav.links a{
+    font-family:'JetBrains Mono'; font-size: 13px; color: var(--text-muted);
+    text-decoration:none; transition: color .2s ease;
+  }
+  nav.links a:hover{ color: var(--text); }
+  .nav-cta{
+    font-family:'JetBrains Mono'; font-size:13px;
+    border:1px solid var(--line); padding: 7px 14px; border-radius: 999px;
+    text-decoration:none; color: var(--text);
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover{ border-color: var(--accent); transform: translateY(-1px); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 88px 0 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset: -30% -10% auto -10%;
+    height: 620px;
+    background:
+      radial-gradient(circle at 25% 25%, rgba(79,179,169,0.07), transparent 55%),
+      radial-gradient(circle at 75% 15%, rgba(124,147,195,0.07), transparent 50%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono'; font-size: 13px; color: var(--accent);
+    display:flex; align-items:center; gap:10px; margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:""; width: 20px; height:1px; background: var(--accent);
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.08;
+    margin-bottom: 22px;
+  }
+  .hero h1 .accent{ color: var(--accent); }
+  .hero p.lede{
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 46ch;
+    margin-bottom: 34px;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:'JetBrains Mono'; font-size: 14px;
+    padding: 13px 22px; border-radius: 999px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .btn-primary{
+    background: var(--text); color: var(--bg); font-weight:500;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,179,169,0.15); }
+  .btn-secondary{
+    border: 1px solid var(--line); color: var(--text);
+  }
+  .btn-secondary:hover{ border-color: var(--accent-2); transform: translateY(-2px); }
+
+  /* ---------- NEXUS DIAGRAM (signature element) ---------- */
+  .nexus-wrap{ position:relative; display:flex; justify-content:center; }
+  .nexus-svg{ width: 100%; max-width: 420px; height:auto; }
+  .nexus-line{
+    stroke-width: 1.6;
+    fill:none;
+    stroke-dasharray: 6 7;
+    animation: dash 26s linear infinite;
+  }
+  @keyframes dash{ to{ stroke-dashoffset: -400; } }
+  .nexus-node-label{
+    font-family:'JetBrains Mono'; font-size: 11px;
+    fill: var(--text-muted);
+  }
+  .nexus-center-label{
+    font-family:'Space Grotesk'; font-weight:600; font-size: 15px;
+    fill: var(--text);
+  }
+  .pulse{
+    animation: pulse 3.2s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity: .85; }
+    50%{ opacity: 1; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 84px 0; border-top: 1px solid var(--line-soft); }
+  .section-head{ margin-bottom: 44px; max-width: 62ch; }
+  .section-num{
+    font-family:'JetBrains Mono'; font-size:13px; color: var(--text-faint);
+    display:block; margin-bottom: 10px;
+  }
+  .section-head h2{
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-weight: 600;
+  }
+  .section-head p{ color: var(--text-muted); margin-top: 14px; font-size:16px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 240px 1fr; gap: 56px; align-items:start;
+  }
+  .portrait{
+    margin:0;
+    width: 240px; aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 4px;
+    background: var(--aurora);
+  }
+  .portrait img{
+    width:100%; height:100%;
+    border-radius: 50%;
+    border: 4px solid var(--bg);
+    object-fit: cover;
+    display:block;
+  }
+  .about-body{ max-width: 68ch; color: var(--text); font-size: 18px; }
+  .about-body p + p{ margin-top: 18px; }
+  .about-body strong{ color: var(--text); font-weight: 500; }
+
+  /* ---------- PILLARS ---------- */
+  .pillars{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  }
+  .pillar{
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+  }
+  .pillar-mark{
+    width: 34px; height: 34px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 18px;
+    font-family:'JetBrains Mono'; font-size:13px; font-weight:500;
+  }
+  .pillar-mark{ background: rgba(79,179,169,0.12); color: var(--accent); }
+  .pillar h3{ font-size: 18px; font-weight:600; margin-bottom: 10px; }
+  .pillar p{ color: var(--text-muted); font-size: 15px; line-height:1.6; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp-item{
+    display:grid; grid-template-columns: 200px 1fr; gap: 32px;
+    padding: 28px 0; border-top: 1px solid var(--line-soft);
+  }
+  .xp-item:first-of-type{ border-top:none; }
+  .xp-meta{ font-family:'JetBrains Mono'; font-size:13px; color: var(--text-faint); }
+  .xp-role{ font-family:'Space Grotesk'; font-size: 18px; font-weight:600; margin-bottom: 4px; }
+  .xp-org{ color: var(--text-muted); font-size:15px; margin-bottom: 14px; }
+  .xp-list{ margin:0; padding-left: 18px; color: var(--text); }
+  .xp-list li{ margin-bottom: 8px; font-size:16px; }
+  .xp-list li::marker{ color: var(--accent); }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .project{
+    background: var(--bg-card);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    display:flex; flex-direction:column;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .project:hover{ border-color: var(--accent-2); transform: translateY(-3px); }
+  .project-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .tag.status{ color: var(--accent); border-color: rgba(79,179,169,0.4); }
+  .tag{
+    font-family:'JetBrains Mono'; font-size:11px; color: var(--text-muted);
+    border:1px solid var(--line); border-radius:999px; padding:4px 10px;
+  }
+  .project h3{ font-size: 17px; font-weight:600; margin-bottom:10px; }
+  .project p{ color: var(--text-muted); font-size: 14.5px; line-height:1.6; flex-grow:1; }
+  .project-link{
+    margin-top:16px; font-family:'JetBrains Mono'; font-size:13px;
+    color: var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  .skill-group h3{
+    font-family:'JetBrains Mono'; font-size:13px; color: var(--text-faint);
+    text-transform: uppercase; margin-bottom: 16px; font-weight:400;
+  }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:9px; }
+  .skill-tag{
+    font-family:'JetBrains Mono'; font-size:13px;
+    padding: 8px 14px; border-radius: 8px;
+    background: var(--bg-card); border:1px solid var(--line);
+    color: var(--text);
+  }
+  .skill-tag.core{
+    border-color: rgba(79,179,169,0.4);
+    color: var(--accent);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    background: var(--bg-card); border:1px solid var(--line); border-radius: var(--radius);
+    padding: 32px;
+    display:grid; grid-template-columns: 1fr auto; gap: 24px; align-items:start;
+  }
+  .edu-card h3{ font-size:19px; font-weight:600; margin-bottom:6px; }
+  .edu-card .edu-sub{ color: var(--text-muted); font-size:15px; margin-bottom:18px; }
+  .edu-honors{ font-family:'JetBrains Mono'; font-size:12.5px; color: var(--text-faint); }
+  .edu-date{ font-family:'JetBrains Mono'; font-size:13px; color: var(--text-faint); white-space:nowrap; }
+  .coursework{ margin-top:18px; padding-top:18px; border-top:1px solid var(--line-soft); }
+  .coursework .label{ font-family:'JetBrains Mono'; font-size:12px; color: var(--text-faint); margin-bottom:10px; display:block; }
+  .coursework-list{ color: var(--text-muted); font-size:14.5px; line-height:1.8; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    text-align:center;
+    padding: 96px 0 60px;
+  }
+  .contact .eyebrow{ justify-content:center; }
+  .contact h2{
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight:600; max-width: 20ch; margin: 0 auto 20px;
+  }
+  .contact p.lede{ color: var(--text-muted); max-width: 50ch; margin: 0 auto 36px; font-size:17px; }
+  .contact-actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom: 56px; }
+  footer{
+    border-top:1px solid var(--line-soft);
+    padding: 28px 0;
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono'; font-size:12.5px; color: var(--text-faint);
+    flex-wrap:wrap; gap:12px;
+  }
+  footer a{ color: var(--text-faint); text-decoration:none; }
+  footer a:hover{ color: var(--text-muted); }
+  .footer-links{ display:flex; gap: 20px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    nav.links{ display:none; }
+    .hero-grid{ grid-template-columns: 1fr; }
+    .nexus-wrap{ order:-1; margin-bottom: 12px; }
+    .nexus-svg{ max-width: 300px; }
+    .pillars{ grid-template-columns: 1fr; }
+    .projects{ grid-template-columns: 1fr; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .xp-item{ grid-template-columns: 1fr; gap: 8px; }
+    .edu-card{ grid-template-columns: 1fr; }
+    .about-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .portrait{ width: 180px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .nexus-line{ animation: none; }
+    .pulse{ animation: none; }
+    html{ scroll-behavior: auto; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-name"><span class="nav-dot"></span>Christian Chung</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">OPEN TO FULL-TIME ROLES &amp; CONTRACT WORK</div>
+      <h1>Software engineer, self-taught in project management, at the <span class="accent">connection point</span> between the two.</h1>
+      <p class="lede">Christian Chung — ECE graduate from UT Austin. I build software and use AI agents to make them run faster. Open to full-time roles and freelance engagements.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
+        <a class="btn btn-secondary" href="#projects">View projects</a>
+      </div>
+    </div>
+    <div class="nexus-wrap">
+      <svg class="nexus-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="auroraLine" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4FB3A9"/>
+            <stop offset="100%" stop-color="#7C93C3"/>
+          </linearGradient>
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7C93C3" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#7C93C3" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- connecting lines -->
+        <line class="nexus-line" x1="200" y1="200" x2="200" y2="76" stroke="url(#auroraLine)"/>
+        <line class="nexus-line" x1="200" y1="200" x2="322" y2="270" stroke="url(#auroraLine)"/>
+        <line class="nexus-line" x1="200" y1="200" x2="78" y2="270" stroke="url(#auroraLine)"/>
+
+        <!-- center glow + node -->
+        <circle cx="200" cy="200" r="90" fill="url(#centerGlow)"/>
+        <circle class="pulse" cx="200" cy="200" r="34" fill="#151A22" stroke="url(#auroraLine)" stroke-width="1.6"/>
+        <text x="200" y="205" text-anchor="middle" class="nexus-center-label">CC</text>
+
+        <!-- SWE node -->
+        <circle class="pulse" cx="200" cy="76" r="26" fill="#151A22" stroke="#4FB3A9" stroke-width="1.4"/>
+        <text x="200" y="45" text-anchor="middle" class="nexus-node-label">SOFTWARE ENG</text>
+
+        <!-- PM node -->
+        <circle class="pulse" cx="322" cy="270" r="26" fill="#151A22" stroke="#7C93C3" stroke-width="1.4"/>
+        <text x="322" y="316" text-anchor="middle" class="nexus-node-label">PROJECT MGMT</text>
+
+        <!-- AI agents node -->
+        <circle class="pulse" cx="78" cy="270" r="26" fill="#151A22" stroke="#9AA3B2" stroke-width="1.4"/>
+        <text x="78" y="316" text-anchor="middle" class="nexus-node-label">AI AGENTS</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01 — About</span>
+      <h2>Grounded in engineering, working across process and product.</h2>
+    </div>
+    <div class="about-grid">
+    <figure class="portrait">
+      <img src="ProfilePicture.jpg" alt="Portrait of Christian Chung" width="360" height="360">
+
+    </figure>
+    <div class="about-body">
+      <p>I graduated from <strong>The University of Texas at Austin</strong> in December 2025 with a B.S. in Electrical and Computer Engineering. My coursework spans operating systems, software design, embedded systems, and information security, giving me a foundation that makes me equally comfortable reading a stack trace or a project timeline.</p>
+      <p>During an internship at ZSuite Technologies, I built internal tools in an Agile Scrum environment and saw firsthand how much a well-run process multiplies good engineering. That experience pushed me to self-study project management alongside my engineering background, and I use AI agents daily to build and ship personal projects faster.</p>
+      <p>I'm currently looking for full-time roles in software engineering or project management, and I'm open to freelance and contract work through Aurora Nexus LLC in the meantime.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02 — Experience</span>
+      <h2>Work history</h2>
+    </div>
+
+    <div class="xp-item">
+      <div class="xp-meta">Jan 2024 – Jun 2024<br>Austin, TX</div>
+      <div>
+        <div class="xp-role">Software Engineer Intern</div>
+        <div class="xp-org">ZSuite Technologies · Microsoft PowerApps</div>
+        <ul class="xp-list">
+          <li>Built and shipped a software tool in Microsoft PowerApps enabling efficient access and modification of customer database records, developed within an Agile Scrum environment.</li>
+          <li>Designed a clean UI that organized customer data and let the Customer Service team query client information directly, cutting out manual lookup steps.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03 — Projects</span>
+      <h2>Selected projects</h2>
+      <p>Self-directed tools and coursework builds — applied AI and automation alongside systems programming. Prototypes are working and in active development.</p>
+    </div>
+    <div class="projects">
+      <article class="project">
+        <div class="project-tags"><span class="tag status">Prototype</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Claude API</span></div>
+        <h3>Tax Categorizer</h3>
+        <p>Agentic tool that ingests purchase records (CSV, XLSX, PDF receipts), extracts every line item, and decides which are tax-deductible. A YAML-driven rule engine handles the easy cases for free; Claude handles the rest, using web search to decode cryptic receipt codes into real products, and only flags genuinely ambiguous items for human review. Includes a FastAPI + HTMX dashboard with duplicate detection, inline overrides, and an Excel export that preserves reviewed decisions across runs.</p>
+        <a class="project-link" href="https://github.com/Christian2Jinyoung/tax-categorizer" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </article>
+      <article class="project">
+        <div class="project-tags"><span class="tag status">Prototype</span><span class="tag">Python</span><span class="tag">Gmail API</span><span class="tag">Claude API</span></div>
+        <h3>Job Status Updater</h3>
+        <p>Pipeline that scans Gmail for job-application emails and keeps an Excel tracker up to date automatically. A no-LLM prefilter (known applicant-tracking-system domains plus keywords) cuts cost before Claude extracts structured status updates against a Pydantic schema. Built with strict data rules: timestamped notes, idempotent re-runs, loose company-name matching, and no invented values.</p>
+        <a class="project-link" href="https://github.com/Christian2Jinyoung/Job-Status-Updater" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </article>
+      <article class="project">
+        <div class="project-tags"><span class="tag status">Prototype</span><span class="tag">Python</span><span class="tag">Playwright</span></div>
+        <h3>Costco Receipt Downloader</h3>
+        <p>Browser-automation script that saves a user's online and in-warehouse Costco receipts as PDFs, filtered by date range. The user logs in themselves, so credentials are never handled by the script. Files are named by date and Costco's printed receipt ID, with automatic deduplication and a CSV log, so runs are safe to stop and resume. Feeds directly into the Tax Categorizer.</p>
+        <a class="project-link" href="https://github.com/Christian2Jinyoung/costco-receipt-downloader" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </article>
+      <div class="project">
+        <div class="project-tags"><span class="tag">C</span><span class="tag">Operating Systems</span></div>
+        <h3>PintOS</h3>
+        <p>Implemented demand paging and page replacement algorithms to optimize memory usage and handle page faults efficiently. Developed system calls for process management, file I/O, and memory allocation, and extended the file system layer to improve concurrency and support advanced file operations.</p>
+      </div>
+      <div class="project">
+        <div class="project-tags"><span class="tag">Python</span><span class="tag">React</span><span class="tag">MongoDB</span></div>
+        <h3>Hardware-as-a-Service Web Application</h3>
+        <p>Built a full-stack proof of concept for a Hardware-as-a-Service platform, with user authentication, project management, and hardware resource tracking. Integrated RESTful APIs for backend-frontend communication and optimized database queries for responsiveness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04 — Skills</span>
+      <h2>Tools and languages</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages &amp; Frameworks</h3>
+        <div class="skill-tags">
+          <span class="skill-tag core">Java</span>
+          <span class="skill-tag core">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">JUnit</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Technical &amp; Tools</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Primavera P6</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">SSH</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">WSL</span>
+          <span class="skill-tag">Agile / Scrum</span>
+          <span class="skill-tag">Claude Code</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Microsoft Stack</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">PowerPoint</span>
+          <span class="skill-tag">PowerApps</span>
+          <span class="skill-tag">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Engineering Fundamentals</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Object-Oriented Programming</span>
+          <span class="skill-tag">Embedded Systems</span>
+          <span class="skill-tag">Multithreaded Programming</span>
+          <span class="skill-tag">Circuit Theory</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05 — Education</span>
+      <h2>Education &amp; honors</h2>
+    </div>
+    <div class="edu-card">
+      <div>
+        <h3>The University of Texas at Austin</h3>
+        <div class="edu-sub">B.S., Electrical and Computer Engineering</div>
+        <span class="edu-honors">National Merit Qualifier · ACT 35 · SAT 1580</span>
+        <div class="coursework">
+          <span class="label">RELEVANT COURSEWORK</span>
+          <div class="coursework-list">Computer Security Fundamentals · Software Testing · Embedded Systems · Operating Systems · Software Design and Implementation · Information Security and Privacy · Engineering Design · Digital Logic Design · Linear Systems and Signals · Algorithms · Discrete Mathematics · Linear Algebra</div>
+        </div>
+      </div>
+      <div class="edu-date">Aug 2021 – Dec 2025</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" style="border-top:1px solid var(--line-soft);">
+  <div class="wrap">
+    <div class="eyebrow">LET'S CONNECT</div>
+    <h2>Open to full-time roles and freelance work.</h2>
+    <p class="lede">Whether you're hiring for a software engineering or project management role, or have contract work that fits — I'd like to hear about it.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:christian@auroranexusllc.com">christian@auroranexusllc.com</a>
+      <a class="btn btn-secondary" href="https://linkedin.com/in/christianjchung" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-secondary" href="https://github.com/Christian2Jinyoung" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>© 2026 Christian Chung · Aurora Nexus LLC</div>
+  <div class="footer-links">
+    <a href="mailto:christian@auroranexusllc.com">Email</a>
+    <a href="https://linkedin.com/in/christianjchung" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Christian2Jinyoung" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
